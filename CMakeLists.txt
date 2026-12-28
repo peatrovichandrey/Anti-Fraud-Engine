@@ -11,6 +11,7 @@ add_executable(anti_fraud_engine
     src/Transaction.cpp
     src/UserProfile.cpp
     src/FraudDecision.cpp
+    src/TransactionRepository.cpp
 )
 target_include_directories(anti_fraud_engine PRIVATE
     include

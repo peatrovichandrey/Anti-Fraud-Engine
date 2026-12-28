@@ -4,7 +4,7 @@
 #include <stdexcept>
 
 FraudDecision::FraudDecision(
-    std::string transactionId_,
+    std::string transactionId,
     int riskScore,
     RiskLevel riskLevel,
     DecisionStatus status,
