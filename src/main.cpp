@@ -2,6 +2,7 @@
 #include <chrono>
 
 #include "TransactionRepository.hpp"
+#include "AmountRule.hpp"
 
 int main() {
     TransactionRepository repository;
@@ -10,7 +11,7 @@ int main() {
 
     Transaction t1(
         "TX-001", "USER-001", 10000,
-        "RUB", "M-001", "RU", now
+        "RUB", "M-001", "RU", now - std::chrono::hours(48)
     );
 
     Transaction t2(
@@ -42,6 +43,29 @@ int main() {
     for (const auto& transaction : history) {
         std::cout << transaction.getId() << '\n';
     }
+
+    auto recentTransactions = repository.getByUserIdBetween(
+        "USER-001",
+        now - std::chrono::hours(24),
+        now + std::chrono::seconds(1)
+    );
+
+    std::cout << "Recent transactions: " << recentTransactions.size() << '\n';
+    AmountRule amountRule("RUB", 15000, 20);
+
+RuleResult ruleResult = amountRule.evaluate(t2, {});
+
+std::cout << "Rule: " << ruleResult.ruleName << '\n';
+
+std::cout << "Triggered: "
+          << std::boolalpha
+          << ruleResult.triggered << '\n';
+
+std::cout << "Risk points: "
+          << ruleResult.riskPoints << '\n';
+
+std::cout << "Reason: "
+          << ruleResult.reason << '\n';
 
     return 0;
 }
