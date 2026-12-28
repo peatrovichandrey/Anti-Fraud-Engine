@@ -1,0 +1,16 @@
+# Build files
+build/
+*.o
+*.a
+*.so
+
+# Executable files
+/src/main
+/src/main1
+
+# IDE settings
+.vscode/
+.idea/
+
+# Local secrets
+.env
