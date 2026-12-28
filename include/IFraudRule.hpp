@@ -7,6 +7,6 @@
 
 class IFraudRule {
     public:
-    virtual RuleResult evaluate(const Transaction & transaction, const std::vector <std::string> & history) const = 0;
-    virtual ~RuleResult() =  default;
+    virtual RuleResult evaluate(const Transaction & transaction, const std::vector <Transaction> & history) const = 0;
+    virtual ~IFraudRule() =  default;
 };
