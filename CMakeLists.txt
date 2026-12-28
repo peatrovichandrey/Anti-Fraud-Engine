@@ -9,6 +9,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_executable(anti_fraud_engine
     src/main.cpp
     src/Transaction.cpp
+    src/UserProfile.cpp
 )
 target_include_directories(anti_fraud_engine PRIVATE
     include
