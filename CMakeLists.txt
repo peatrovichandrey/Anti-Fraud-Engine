@@ -6,4 +6,10 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_executable(antifraud12323 src/main.cpp)
+add_executable(anti_fraud_engine
+    src/main.cpp
+    src/Transaction.cpp
+)
+target_include_directories(anti_fraud_engine PRIVATE
+    include
+)
