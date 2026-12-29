@@ -6,8 +6,7 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_executable(anti_fraud_engine
-    src/main.cpp
+add_library(antifraud_core STATIC
     src/Transaction.cpp
     src/UserProfile.cpp
     src/FraudDecision.cpp
@@ -18,6 +17,40 @@ add_executable(anti_fraud_engine
     src/RiskScorer.cpp
     src/FraudEngine.cpp
 )
-target_include_directories(anti_fraud_engine PRIVATE
+target_include_directories(antifraud_core PUBLIC
     include
 )
+
+add_executable(anti_fraud_engine
+    src/main.cpp
+)
+
+target_link_libraries(anti_fraud_engine PRIVATE
+    antifraud_core
+)
+
+include(CTest)
+
+if(BUILD_TESTING)
+    find_package(GTest REQUIRED)
+
+    add_executable(anti_fraud_tests
+        tests/TransactionTest.cpp
+        tests/UserProfileTest.cpp
+        tests/FraudDecisionTest.cpp
+        tests/TransactionRepositoryTest.cpp
+        tests/AmountRuleTest.cpp
+        tests/FrequencyRuleTest.cpp
+        tests/RuleEngineTest.cpp
+        tests/RiskScorerTest.cpp
+        tests/FraudEngineTest.cpp
+    )
+
+    target_link_libraries(anti_fraud_tests PRIVATE
+        antifraud_core
+        GTest::gtest_main
+    )
+
+    include(GoogleTest)
+    gtest_discover_tests(anti_fraud_tests)
+endif()
