@@ -1,8 +1,12 @@
 #include <iostream>
 #include <chrono>
+#include <memory>
 
 #include "TransactionRepository.hpp"
 #include "AmountRule.hpp"
+#include "FrequencyRule.hpp"
+#include "RuleEngine.hpp"
+#include "RiskScorer.hpp"
 
 int main() {
     TransactionRepository repository;
@@ -51,21 +55,42 @@ int main() {
     );
 
     std::cout << "Recent transactions: " << recentTransactions.size() << '\n';
-    AmountRule amountRule("RUB", 15000, 20);
+    RuleEngine engine;
 
-RuleResult ruleResult = amountRule.evaluate(t2, {});
+    engine.addRule(std::make_unique<AmountRule>("RUB", 15000, 20));
+    engine.addRule(std::make_unique<FrequencyRule>(
+        std::chrono::minutes(10), 2, 15
+    ));
 
-std::cout << "Rule: " << ruleResult.ruleName << '\n';
+    auto previousHistory = repository.getByUserIdBetween(
+        t2.getUserId(),
+        std::chrono::system_clock::time_point::min(),
+        t2.getTimestamp()
+    );
 
-std::cout << "Triggered: "
-          << std::boolalpha
-          << ruleResult.triggered << '\n';
+    auto results = engine.evaluateAll(t2, previousHistory);
 
-std::cout << "Risk points: "
-          << ruleResult.riskPoints << '\n';
+    RiskScorer scorer(30, 70);
+    FraudDecision decision = scorer.calculate(t2, results);
 
-std::cout << "Reason: "
-          << ruleResult.reason << '\n';
+    std::cout << "Transaction: " << decision.getTransactionId() << '\n';
+    std::cout << "Total risk: " << decision.getRiskScore() << '\n';
+
+    switch (decision.getStatus()) {
+        case DecisionStatus::Approved:
+            std::cout << "Decision: APPROVED\n";
+            break;
+        case DecisionStatus::Review:
+            std::cout << "Decision: REVIEW\n";
+            break;
+        case DecisionStatus::Declined:
+            std::cout << "Decision: DECLINED\n";
+            break;
+    }
+
+    for (const auto& reason : decision.getReasons()) {
+        std::cout << reason << '\n';
+    }
 
     return 0;
 }

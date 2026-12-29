@@ -15,6 +15,7 @@ add_executable(anti_fraud_engine
     src/AmountRule.cpp
     src/RuleEngine.cpp
     src/FrequencyRule.cpp
+    src/RiskScorer.cpp
 )
 target_include_directories(anti_fraud_engine PRIVATE
     include
