@@ -12,6 +12,6 @@ class RuleEngine{
     public:
     void addRule(std::unique_ptr<IFraudRule> rule);
 
-    std::vector <RuleResult> evaluatell(const Transaction & transaction, const std::vector<Transaction> &history) const;
+    std::vector <RuleResult> evaluatAll(const Transaction & transaction, const std::vector<Transaction> &history) const;
 
 };

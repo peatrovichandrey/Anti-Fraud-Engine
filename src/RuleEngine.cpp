@@ -13,7 +13,7 @@ void RuleEngine::addRule(std::unique_ptr <IFraudRule> rule){
     rules_.push_back(std::move(rule));
 }
 
-std::vector <RuleResult> RuleEngine::evaluatell(const Transaction & transaction, const std::vector<Transaction> &history) const{
+std::vector <RuleResult> RuleEngine::evaluatAll(const Transaction & transaction, const std::vector<Transaction> &history) const{
     std::vector <RuleResult> result;
 
     result.reserve(rules_.size());
