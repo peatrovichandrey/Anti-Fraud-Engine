@@ -2,14 +2,21 @@
 #include <chrono>
 #include <memory>
 
-#include "TransactionRepository.hpp"
+#include "FraudEngine.hpp"
 #include "AmountRule.hpp"
 #include "FrequencyRule.hpp"
-#include "RuleEngine.hpp"
-#include "RiskScorer.hpp"
 
 int main() {
     TransactionRepository repository;
+
+    RuleEngine ruleEngine;
+    ruleEngine.addRule(std::make_unique<AmountRule>("RUB", 15000, 20));
+    ruleEngine.addRule(std::make_unique<FrequencyRule>(
+        std::chrono::minutes(10), 2, 15
+    ));
+
+    RiskScorer scorer(30, 70);
+    FraudEngine fraudEngine(repository, ruleEngine, scorer);
 
     auto now = std::chrono::system_clock::now();
 
@@ -23,58 +30,12 @@ int main() {
         "RUB", "M-002", "RU", now
     );
 
-    Transaction t3(
-        "TX-003", "USER-002", 30000,
-        "RUB", "M-003", "RU", now
-    );
-
-    repository.add(t1);
-    repository.add(t2);
-    repository.add(t3);
-
-    std::cout << "Total: " << repository.size() << '\n';
-
-    auto result = repository.findById("TX-002");
-
-    if (result) {
-        std::cout << "Found: " << result->getId() << '\n';
-    }
-
-    auto history = repository.getByUserId("USER-001");
-
-    std::cout << "User transactions: " << history.size() << '\n';
-
-    for (const auto& transaction : history) {
-        std::cout << transaction.getId() << '\n';
-    }
-
-    auto recentTransactions = repository.getByUserIdBetween(
-        "USER-001",
-        now - std::chrono::hours(24),
-        now + std::chrono::seconds(1)
-    );
-
-    std::cout << "Recent transactions: " << recentTransactions.size() << '\n';
-    RuleEngine engine;
-
-    engine.addRule(std::make_unique<AmountRule>("RUB", 15000, 20));
-    engine.addRule(std::make_unique<FrequencyRule>(
-        std::chrono::minutes(10), 2, 15
-    ));
-
-    auto previousHistory = repository.getByUserIdBetween(
-        t2.getUserId(),
-        std::chrono::system_clock::time_point::min(),
-        t2.getTimestamp()
-    );
-
-    auto results = engine.evaluateAll(t2, previousHistory);
-
-    RiskScorer scorer(30, 70);
-    FraudDecision decision = scorer.calculate(t2, results);
+    fraudEngine.processTransaction(t1);
+    FraudDecision decision = fraudEngine.processTransaction(t2);
 
     std::cout << "Transaction: " << decision.getTransactionId() << '\n';
-    std::cout << "Total risk: " << decision.getRiskScore() << '\n';
+    std::cout << "Risk score: " << decision.getRiskScore() << '\n';
+    std::cout << "Stored transactions: " << repository.size() << '\n';
 
     switch (decision.getStatus()) {
         case DecisionStatus::Approved:
