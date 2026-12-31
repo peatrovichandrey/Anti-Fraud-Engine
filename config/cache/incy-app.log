@@ -1,5 +1,0 @@
-2026-12-30 16:03:54.497 [I/AppLogger] --- Log session started ---
-2026-12-30 16:03:54.649 [I/Main] Started with args: []
-2026-12-30 16:03:54.663 [I/IncyCore] Loading incycore from: /opt/incy/lib/app/resources/bin/libincycore.so
-2026-12-30 16:03:54.763 [I/IncyCore] incycore loaded, version: 2.2.4, xray: 26.7.28
-2026-12-30 16:03:56.558 [W/LinuxTray] AppIndicator helper not usable — falling back to AWT
