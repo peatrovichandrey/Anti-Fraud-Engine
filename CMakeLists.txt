@@ -16,6 +16,7 @@ add_library(antifraud_core STATIC
     src/FrequencyRule.cpp
     src/RiskScorer.cpp
     src/FraudEngine.cpp
+    src/Logger.cpp
 )
 target_include_directories(antifraud_core PUBLIC
     include
@@ -44,6 +45,7 @@ if(BUILD_TESTING)
         tests/RuleEngineTest.cpp
         tests/RiskScorerTest.cpp
         tests/FraudEngineTest.cpp
+        tests/LoggerTest.cpp
     )
 
     target_link_libraries(anti_fraud_tests PRIVATE

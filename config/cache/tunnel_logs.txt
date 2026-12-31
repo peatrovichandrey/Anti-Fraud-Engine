@@ -1,0 +1,5 @@
+1798635834516|INFO|APP|[AppLogger] --- Log session started ---
+1798635834649|INFO|APP|[Main] Started with args: []
+1798635834663|INFO|APP|[IncyCore] Loading incycore from: /opt/incy/lib/app/resources/bin/libincycore.so
+1798635834763|INFO|APP|[IncyCore] incycore loaded, version: 2.2.4, xray: 26.7.28
+1798635836558|WARNING|APP|[LinuxTray] AppIndicator helper not usable — falling back to AWT

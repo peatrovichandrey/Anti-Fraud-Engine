@@ -5,8 +5,12 @@
 #include "FraudEngine.hpp"
 #include "AmountRule.hpp"
 #include "FrequencyRule.hpp"
+#include "Logger.hpp"
 
 int main() {
+    Logger logger(std::clog, LogLevel::Info);
+    logger.log(LogLevel::Info, "Anti-Fraud Engine started");
+
     TransactionRepository repository;
 
     RuleEngine ruleEngine;
@@ -53,5 +57,6 @@ int main() {
         std::cout << reason << '\n';
     }
 
+    logger.log(LogLevel::Info, "Anti-Fraud Engine stopped");
     return 0;
 }
