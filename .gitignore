@@ -1,8 +1,15 @@
 # Build files
-build/
+/build/
+/cmake-build-*/
 *.o
 *.a
 *.so
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
 
 # Executable files
 /src/main
@@ -11,6 +18,16 @@ build/
 # IDE settings
 .vscode/
 .idea/
+.cache/
 
-# Local secrets
+# Local configuration and secrets
+/config/
 .env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Personal notes
+/cpp_notes/
